@@ -1,7 +1,7 @@
 # Installs RE5 Access into the game folder. Backs up any file it would replace.
 # Run with -Uninstall to remove it again.
-param([switch]$Uninstall)
-$game = "C:\Program Files (x86)\Steam\steamapps\common\Resident Evil 5"
+param([switch]$Uninstall, [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Resident Evil 5")
+$game = $GameDir
 $here = $PSScriptRoot
 $files = @{ "dinput8.dll" = "$here\build\dinput8.dll"; "nvdaControllerClient.dll" = "$here\nvda\nvdaControllerClient.dll" }
 $backup = "$here\backup-game-files"
